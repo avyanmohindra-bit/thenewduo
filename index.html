@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>SPARK//SHIFT — The ATL Era Begins</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#090817;
+  --panel:#15132a;
+  --purple:#9b5cff;
+  --cyan:#00e5ff;
+  --pink:#ff3cac;
+  --lime:#c6ff00;
+  --white:#f8f7ff;
+  --muted:#aaa6c2;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 20%,#6429a52c,transparent 38%),
+    radial-gradient(ellipse at 85% 50%,#008da52a,transparent 40%),
+    radial-gradient(ellipse at 50% 95%,#a0197825,transparent 38%);
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.particle {
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:var(--cyan);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--cyan);
+  animation:floatUp linear infinite;
+  opacity:.6;
+}
+
+@keyframes floatUp {
+  from {transform:translateY(105vh) scale(.5);opacity:0}
+  20% {opacity:.8}
+  to {transform:translateY(-10vh) scale(1.4);opacity:0}
+}
+
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+
+nav {
+  height:76px;
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  background:#090817c9;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+}
+
+.logo {
+  font-family:'Orbitron',sans-serif;
+  font-weight:900;
+  letter-spacing:-1px;
+  font-size:20px;
+}
+
+.logo span {color:var(--cyan)}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.nav-links a {
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.nav-links a:hover {color:var(--cyan)}
+
+.nav-cta {
+  background:linear-gradient(110deg,var(--purple),var(--pink));
+  padding:11px 19px;
+  border-radius:7px;
+  font-weight:700;
+  font-size:12px;
+  color:white;
+  border:0;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:26px;
+}
+
+section {
+  padding:110px 8%;
+  position:relative;
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding-top:130px;
+  overflow:hidden;
+}
+
+.orb {
+  position:absolute;
+  width:440px;
+  height:440px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#8c35ff55,#00d9ff22,#ff3cac33);
+  filter:blur(80px);
+  animation:orbPulse 7s ease-in-out infinite alternate;
+  z-index:-1;
+}
+
+@keyframes orbPulse {
+  from {transform:scale(.8) rotate(0deg)}
+  to {transform:scale(1.3) rotate(40deg)}
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid #ffffff28;
+  border-radius:50px;
+  padding:10px 17px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--cyan);
+  background:#ffffff08;
+  text-transform:uppercase;
+}
+
+.live-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 12px var(--lime);
+  animation:blink 1.2s infinite;
+}
+
+@keyframes blink {
+  50% {opacity:.3}
+}
+
+.hero h1 {
+  font-family:'Orbitron',sans-serif;
+  font-weight:900;
+  font-size:clamp(55px,10vw,135px);
+  line-height:1.05;
+  letter-spacing:-7px;
+  margin:35px 0 15px;
+  background:linear-gradient(100deg,#fff 10%,#b9a2ff 38%,#00e5ff 67%,#ff5bb9 90%);
+  background-size:200%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:gradient 5s linear infinite;
+}
+
+@keyframes gradient {
+  to {background-position:200% center}
+}
+
+.hero h1 small {
+  display:block;
+  font-size:.28em;
+  letter-spacing:9px;
+  color:var(--lime);
+  margin-top:17px;
+}
+
+.hero-description {
+  max-width:570px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:16px;
+  margin:15px auto 32px;
+}
+
+.hero-buttons {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:15px 24px;
+  border-radius:8px;
+  border:1px solid #ffffff35;
+  background:#ffffff08;
+  color:white;
+  font-weight:700;
+  font-size:13px;
+  transition:.3s;
+}
+
+.btn.primary {
+  border:0;
+  background:linear-gradient(110deg,var(--purple),var(--pink));
+  box-shadow:0 0 35px #9b5cff40;
+}
+
+.btn:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 35px #00e5ff30;
+}
+
+.scroll-hint {
+  position:absolute;
+  bottom:28px;
+  font-size:10px;
+  letter-spacing:4px;
+  color:#aaa6c2;
+  animation:bob 2s infinite;
+}
+
+@keyframes bob {
+  50% {transform:translateY(8px)}
+}
+
+.marquee {
+  overflow:hidden;
+  padding:17px 0;
+  background:linear-gradient(90deg,#8b39ff,#0eabc9,#ed3b9d);
+  transform:rotate(-1deg) scale(1.02);
+  margin:15px 0;
+}
+
+.marquee-track {
+  display:flex;
+  width:max-content;
+  animation:marquee 24s linear infinite;
+}
+
+.marquee-track span {
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:3px;
+  padding:0 30px;
+  white-space:nowrap;
+}
+
+@keyframes marquee {
+  to {transform:translateX(-50%)}
+}
+
+.section-label {
+  color:var(--cyan);
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:18px;
+}
+
+.section-title {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(30px,5vw,57px);
+  line-height:1.2;
+  margin-bottom:22px;
+}
+
+.gradient-text {
+  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.section-description {
+  max-width:650px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:15px;
+}
+
+.center {text-align:center}
+.center .section-description {margin:auto}
+
+.intro {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.intro-visual {
+  min-height:390px;
+  border:1px solid #ffffff20;
+  border-radius:25px;
+  background:linear-gradient(135deg,#8d35ff18,#00e5ff10,#ff3cac15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.core {
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#090817;
+  font-family:'Orbitron';
+  font-weight:900;
+  font-size:30px;
+  box-shadow:0 0 80px #8b5cff8c;
+  animation:coreFloat 4s ease-in-out infinite;
+}
+
+@keyframes coreFloat {
+  50% {transform:translateY(-15px) scale(1.06)}
+}
+
+.ring {
+  position:absolute;
+  width:290px;
+  height:290px;
+  border:1px solid #00e5ff70;
+  border-radius:50%;
+  animation:spin 15s linear infinite;
+}
+
+.ring.two {
+  width:350px;
+  height:350px;
+  border-style:dashed;
+  border-color:#ff3cac80;
+  animation-direction:reverse;
+}
+
+@keyframes spin {to {transform:rotate(360deg)}}
+
+.visual-tag {
+  position:absolute;
+  padding:9px 13px;
+  border:1px solid #ffffff30;
+  border-radius:8px;
+  background:#111025dc;
+  font-size:11px;
+  color:var(--cyan);
+  animation:bob 3s infinite;
+}
+
+.tag1 {top:15%;left:8%}
+.tag2 {bottom:17%;right:7%}
+.tag3 {top:20%;right:8%;color:var(--pink)}
+
+.profiles {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+  margin-top:50px;
+}
+
+.profile {
+  padding:35px;
+  border-radius:18px;
+  border:1px solid #ffffff1c;
+  background:linear-gradient(140deg,#ffffff0c,#ffffff03);
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.profile::before {
+  content:"";
+  position:absolute;
+  height:3px;
+  left:0;right:0;top:0;
+  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));
+}
+
+.profile:hover {
+  transform:translateY(-10px);
+  border-color:#00e5ff80;
+  box-shadow:0 20px 60px #0008;
+}
+
+.profile-number {
+  font-family:'Orbitron';
+  font-size:13px;
+  color:var(--cyan);
+  letter-spacing:3px;
+}
+
+.profile h3 {
+  font-family:'Orbitron';
+  font-size:clamp(27px,4vw,42px);
+  margin:30px 0 12px;
+  overflow-wrap:anywhere;
+}
+
+.profile p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.profile .role {
+  display:inline-block;
+  margin-top:24px;
+  padding:9px 13px;
+  border-radius:5px;
+  color:var(--lime);
+  background:#c6ff0010;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.profile-glow {
+  position:absolute;
+  width:150px;
+  height:150px;
+  background:var(--purple);
+  opacity:.1;
+  filter:blur(70px);
+  right:-30px;
+  bottom:-30px;
+}
+
+.lab-section {
+  background:linear-gradient(180deg,transparent,#15102b80,transparent);
+}
+
+.lab-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:50px;
+}
+
+.lab-card {
+  background:#ffffff08;
+  border:1px solid #ffffff1b;
+  border-radius:16px;
+  padding:27px;
+  min-height:220px;
+  transition:.35s;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+.lab-card:hover {
+  transform:translateY(-8px) scale(1.02);
+  background:#ffffff12;
+  border-color:var(--cyan);
+}
+
+.lab-symbol {
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-family:'Orbitron';
+  font-size:20px;
+  margin-bottom:25px;
+  color:var(--cyan);
+  background:#00e5ff17;
+  border:1px solid #00e5ff40;
+}
+
+.lab-card:nth-child(2) .lab-symbol {color:var(--pink);background:#ff3cac17}
+.lab-card:nth-child(3) .lab-symbol {color:var(--lime);background:#c6ff0017}
+.lab-card:nth-child(4) .lab-symbol {color:var(--purple);background:#9b5cff17}
+.lab-card:nth-child(5) .lab-symbol {color:#ffad42;background:#ffad4217}
+.lab-card:nth-child(6) .lab-symbol {color:#60ffa8;background:#60ffa817}
+
+.lab-card h3 {
+  font-family:'Orbitron';
+  font-size:15px;
+  margin-bottom:12px;
+}
+
+.lab-card p {
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.lab-card .more {
+  display:block;
+  color:var(--cyan);
+  font-size:11px;
+  margin-top:17px;
+  letter-spacing:1px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:45px;
+}
+
+.stat {
+  text-align:center;
+  padding:30px 10px;
+  border:1px solid #ffffff19;
+  border-radius:14px;
+  background:#ffffff06;
+}
+
+.stat strong {
+  display:block;
+  font-family:'Orbitron';
+  font-size:35px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.manifesto {
+  border:1px solid #ffffff25;
+  border-radius:24px;
+  padding:65px 35px;
+  background:linear-gradient(120deg,#9b5cff1b,#00e5ff0b,#ff3cac17);
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.manifesto h2 {
+  font-family:'Orbitron';
+  font-size:clamp(30px,6vw,65px);
+  line-height:1.25;
+  margin:25px 0;
+}
+
+.manifesto p {
+  max-width:600px;
+  color:var(--muted);
+  line-height:1.8;
+  margin:0 auto 30px;
+}
+
+.final-section {
+  min-height:80vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.final-section h2 {
+  font-family:'Orbitron';
+  font-size:clamp(38px,8vw,95px);
+  line-height:1.15;
+  margin:30px 0;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--lime));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+footer {
+  padding:35px 8%;
+  border-top:1px solid #ffffff17;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer strong {color:white}
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#05040edb;
+  backdrop-filter:blur(12px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:200;
+  padding:20px;
+}
+
+.modal.active {display:flex;animation:fade .3s}
+.modal-content {
+  max-width:500px;
+  width:100%;
+  padding:35px;
+  border:1px solid #00e5ff60;
+  border-radius:18px;
+  background:#15132a;
+  position:relative;
+  animation:pop .35s;
+}
+
+@keyframes fade {from {opacity:0}to {opacity:1}}
+@keyframes pop {from {transform:scale(.9)}to {transform:scale(1)}}
+
+.modal-content h3 {
+  font-family:'Orbitron';
+  margin:15px 0;
+  font-size:24px;
+}
+
+.modal-content p {color:var(--muted);line-height:1.8;font-size:14px}
+
+.close-modal {
+  position:absolute;
+  right:17px;
+  top:13px;
+  color:white;
+  background:none;
+  border:0;
+  font-size:25px;
+}
+
+#confetti {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:300;
+}
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    background:#090817f5;
+    padding:25px;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid #ffffff22;
+  }
+  .nav-links.open {display:flex}
+  .menu-btn {display:block}
+  .intro {grid-template-columns:1fr;gap:35px}
+  .lab-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px) {
+  nav {padding:0 5%}
+  section {padding:85px 6%}
+  .hero h1 {letter-spacing:-3px}
+  .profiles {grid-template-columns:1fr}
+  .lab-grid {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr}
+  .intro-visual {min-height:310px}
+  .ring.two {width:280px;height:280px}
+  .ring {width:230px;height:230px}
+  .core {width:145px;height:145px}
+  footer {flex-direction:column;text-align:center}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<canvas id="confetti"></canvas>
+
+<nav>
+  <a href="#home" class="logo">SPARK<span>//</span>SHIFT</a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#story">The Story</a>
+    <a href="#team">The Duo</a>
+    <a href="#lab">Innovation</a>
+    <a href="#future">The Future</a>
+  </div>
+
+  <button class="nav-cta" onclick="celebrate()">CELEBRATE</button>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="orb"></div>
+
+  <div class="eyebrow">
+    <span class="live-dot"></span>
+    BVN SCHOOL · ATL COMMITTEE
+  </div>
+
+  <h1>
+    SPARK<span style="color:#00e5ff">//</span>SHIFT
+    <small>THE NEXT ERA STARTS NOW</small>
+  </h1>
+
+  <p class="hero-description">
+    Two minds. One mission. Infinite possibilities.
+    A new chapter of curiosity, creativity and innovation
+    begins as Avyan and Ridhaan join the ATL committee
+    at BVN School.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#team" class="btn primary">MEET THE NEW DUO ↗</a>
+    <a href="#lab" class="btn">EXPLORE THE LAB</a>
+  </div>
+
+  <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>THINK BIG</span><span>BUILD BOLD</span>
+    <span>BREAK LIMITS</span><span>CREATE THE FUTURE</span>
+    <span>THINK BIG</span><span>BUILD BOLD</span>
+    <span>BREAK LIMITS</span><span>CREATE THE FUTURE</span>
+  </div>
+</div>
+
+<!-- STORY -->
+
+<section id="story">
+  <div class="intro">
+    <div class="reveal">
+      <div class="section-label">01 / A NEW CHAPTER</div>
+      <h2 class="section-title">
+        NOT JUST A<br>
+        <span class="gradient-text">COMMITTEE.</span><br>
+        A MOVEMENT.
+      </h2>
+
+      <p class="section-description">
+        The Atal Tinkering Lab is a space where ideas become
+        experiments, questions become discoveries, and
+        imagination gets the opportunity to become reality.
+
+        <br><br>
+
+        And now, we're part of the team helping make that
+        happen at BVN School.
+      </p>
+    </div>
+
+    <div class="intro-visual reveal">
+      <div class="ring"></div>
+      <div class="ring two"></div>
+      <div class="core">ATL</div>
+      <div class="visual-tag tag1">IDEATE_</div>
+      <div class="visual-tag tag2">CREATE_</div>
+      <div class="visual-tag tag3">INNOVATE_</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE DUO -->
+
+<section id="team">
+  <div class="center reveal">
+    <div class="section-label">02 / THE PEOPLE BEHIND THE SPARK</div>
+    <h2 class="section-title">
+      MEET THE <span class="gradient-text">NEW DUO.</span>
+    </h2>
+    <p class="section-description">
+      New committee members. New perspectives. A whole lot
+      of ideas waiting to happen.
+    </p>
+  </div>
+
+  <div class="profiles">
+    <div class="profile reveal">
+      <div class="profile-glow"></div>
+      <div class="profile-number">MEMBER_001</div>
+      <h3>AVYAN.</h3>
+      <p>
+        Curious by nature. Always exploring what's possible.
+        Ready to turn ambitious ideas into exciting experiments
+        and help push innovation forward.
+      </p>
+      <div class="role">ATL COMMITTEE</div>
+    </div>
+
+    <div class="profile reveal">
+      <div class="profile-glow" style="background:#00e5ff"></div>
+      <div class="profile-number">MEMBER_002</div>
+      <h3>RIDHAAN.</h3>
+      <p>
+        Bringing fresh energy, new ideas and a passion for
+        discovering how things work. Ready to create, collaborate
+        and make things happen.
+      </p>
+      <div class="role">ATL COMMITTEE</div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat">
+      <strong>02</strong>
+      <span>New Members</span>
+    </div>
+    <div class="stat">
+      <strong>01</strong>
+      <span>Shared Mission</span>
+    </div>
+    <div class="stat">
+      <strong>∞</strong>
+      <span>Possibilities</span>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION -->
+
+<section class="lab-section" id="lab">
+  <div class="center reveal">
+    <div class="section-label">03 / INSIDE THE INNOVATION ZONE</div>
+    <h2 class="section-title">
+      WELCOME TO THE <span class="gradient-text">LAB.</span>
+    </h2>
+    <p class="section-description">
+      A playground for curious minds. Explore the fields
+      that make the future exciting.
+    </p>
+  </div>
+
+  <div class="lab-grid">
+
+    <div class="lab-card reveal" onclick="showModal('Robotics','Explore how mechanical systems, motors and intelligent programming can bring machines to life. Imagine, prototype and experiment.')">
+      <div class="lab-symbol">01</div>
+      <h3>ROBOTICS</h3>
+      <p>Machines that move, sense and interact with the world.</p>
+      <span class="more">EXPLORE FIELD ↗</span>
+    </div>
+
+    <div class="lab-card reveal" onclick="showModal('Artificial Intelligence','Discover how computers can recognise patterns, process information and help solve real-world problems.')">
+      <div class="lab-symbol">02</div>
+      <h3>ARTIFICIAL INTELLIGENCE</h3>
+      <p>Exploring intelligent systems and the technology of tomorrow.</p>
+      <span class="more">EXPLORE FIELD ↗</span>
+    </div>
+
+    <div class="lab-card reveal" onclick="showModal('Electronics','Discover circuits, sensors, microcontrollers and the electronic systems that power modern inventions.')">
+      <div class="lab-symbol">03</div>
+      <h3>ELECTRONICS</h3>
+      <p>Circuits, sensors and the magic behind smart devices.</p>
+      <span class="more">EXPLORE FIELD ↗</span>
+    </div>
+
+    <div class="lab-card reveal" onclick="showModal('3D Printing','Transform digital designs into physical prototypes and discover how additive manufacturing works.')">
+      <div class="lab-symbol">04</div>
+      <h3>3D PRINTING</h3>
+      <p>Turning digital imagination into physical creations.</p>
+      <span class="more">EXPLORE FIELD ↗</span>
+    </div>
+
+    <div class="lab-card reveal" onclick="showModal('Internet of Things','Connect devices, sensors and smart systems to collect information and create useful automated solutions.')">
+      <div class="lab-symbol">05</div>
+      <h3>INTERNET OF THINGS</h3>
+      <p>Connecting everyday objects to create smarter systems.</p>
+      <span class="more">EXPLORE FIELD ↗</span>
+    </div>
+
+    <div class="lab-card reveal" onclick="showModal('Innovation','Start with a problem, question everything, test ideas and create solutions that can make a difference.')">
+      <div class="lab-symbol">06</div>
+      <h3>INNOVATION</h3>
+      <p>Because every extraordinary invention starts with a question.</p>
+      <span class="more">EXPLORE FIELD ↗</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+
+<section id="future">
+  <div class="manifesto reveal">
+    <div class="section-label">04 / OUR MINDSET</div>
+
+    <h2>
+      THINK IT.<br>
+      BUILD IT.<br>
+      <span class="gradient-text">MAKE IT REAL.</span>
+    </h2>
+
+    <p>
+      We aren't here just to watch the future unfold.
+      We're here to learn, experiment, collaborate and
+      contribute to creating it.
+    </p>
+
+    <button class="btn primary" onclick="celebrate()">
+      INITIATE CELEBRATION ↗
+    </button>
+  </div>
+</section>
+
+<!-- FINALE -->
+
+<section class="final-section">
+  <div class="eyebrow reveal">
+    <span class="live-dot"></span>
+    NEW ERA INITIALISED
+  </div>
+
+  <h2 class="reveal">
+    THE FUTURE<br>
+    STARTS HERE.
+  </h2>
+
+  <p class="section-description reveal" style="text-align:center">
+    BVN School. ATL Committee.<br>
+    Avyan & Ridhaan. One exciting new chapter.
+  </p>
+
+  <button class="btn primary reveal" style="margin-top:30px"
+    onclick="celebrate()">
+    MAKE SOME NOISE!
+  </button>
+</section>
+
+<footer>
+  <div><strong>SPARK//SHIFT</strong> · BVN SCHOOL</div>
+  <div>MADE BY <strong>AVYAN & RIDHAAN</strong></div>
+  <div>THE NEXT ERA STARTS NOW.</div>
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">×</button>
+    <div class="section-label">ATL FIELD DISCOVERED</div>
+    <h3 id="modalTitle">INNOVATION</h3>
+    <p id="modalText"></p>
+    <button class="btn primary" style="margin-top:25px" onclick="closeModal()">
+      GOT IT
+    </button>
+  </div>
+</div>
+
+<script>
+
+// PARTICLE GENERATOR
+
+const particleBox = document.getElementById("particles");
+
+for(let i=0;i<65;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(Math.random()*12+7)+"s";
+  p.style.animationDelay=(-Math.random()*18)+"s";
+  p.style.opacity=Math.random()*.7;
+  particleBox.appendChild(p);
+}
+
+// MOBILE NAVIGATION
+
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+// SCROLL REVEAL
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+// INNOVATION MODALS
+
+function showModal(title,text){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  document.getElementById("modal").classList.add("active");
+  document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("active");
+  document.body.style.overflow="";
+}
+
+function closeOutside(e){
+  if(e.target.id==="modal") closeModal();
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeModal();
+});
+
+// CONFETTI CELEBRATION
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+let pieces=[];
+let running=false;
+
+function resizeCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+function celebrate(){
+  pieces=[];
+
+  const colors=["#9b5cff","#00e5ff","#ff3cac","#c6ff00","#ffffff","#ffad42"];
+
+  for(let i=0;i<220;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,
+      y:-Math.random()*canvas.height,
+      size:Math.random()*7+3,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      speed:Math.random()*5+3,
+      rotation:Math.random()*360,
+      rotationSpeed:Math.random()*10-5,
+      sway:Math.random()*2-1
+    });
+  }
+
+  if(!running){
+    running=true;
+    animateConfetti();
+  }
+}
+
+function animateConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+    p.y+=p.speed;
+    p.x+=p.sway;
+    p.rotation+=p.rotationSpeed;
+
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rotation*Math.PI/180);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);
+    ctx.restore();
+  });
+
+  pieces=pieces.filter(p=>p.y<canvas.height+20);
+
+  if(pieces.length){
+    requestAnimationFrame(animateConfetti);
+  }else{
+    running=false;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+}
+
+// RANDOM BUTTON HOVER GLOW
+
+document.querySelectorAll(".btn,.nav-cta").forEach(btn=>{
+  btn.addEventListener("mouseenter",()=>{
+    btn.style.filter="brightness(1.2)";
+  });
+  btn.addEventListener("mouseleave",()=>{
+    btn.style.filter="brightness(1)";
+  });
+});
+
+</script>
+
+</body>
+</html>
